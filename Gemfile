@@ -41,6 +41,9 @@ gem "thruster", require: false
 gem "image_processing", "~> 2.2"
 
 group :development, :test do
+  # Carrega .env, .env.local, .env.<ambiente> e .env.<ambiente>.local
+  gem "dotenv-rails"
+
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
 
