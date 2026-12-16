@@ -1,23 +1,21 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
 one:
-  cpf: MyString
-  name: MyString
-  email: MyString
-  cep: MyString
-  state: MyString
-  city: MyString
-  number: MyString
-  address: MyString
-  date_of_birth: 2026-11-03
+  cpf: "11122233344"
+  name: Aluno Um
+  email: aluno1@example.com
+  cep: "85010000"
+  state: PR
+  city: Guarapuava
+  number: "100"
+  address: Rua XV de Novembro
+  date_of_birth: 1995-05-10
 
 two:
-  cpf: MyString
-  name: MyString
-  email: MyString
-  cep: MyString
-  state: MyString
-  city: MyString
-  number: MyString
-  address: MyString
-  date_of_birth: 2026-11-03
+  cpf: "55566677788"
+  name: Aluno Dois
+  email: aluno2@example.com
+  cep: "85010001"
+  state: PR
+  city: Guarapuava
+  number: "200"
+  address: Rua Marechal Floriano
+  date_of_birth: 1998-08-20

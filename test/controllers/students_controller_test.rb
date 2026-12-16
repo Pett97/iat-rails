@@ -17,11 +17,23 @@ class StudentsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create student" do
     assert_difference("Student.count") do
-      post students_url, params: { student: { address: @student.address, cep: @student.cep, city: @student.city, cpf: @student.cpf, date_of_birth: @student.date_of_birth, email: @student.email, name: @student.name, number: @student.number, state: @student.state } }
-    end
-
-    assert_redirected_to student_url(Student.last)
+     post students_url, params: {
+       student: {
+         cpf: "99988877766",
+         name: "Novo Aluno",
+         email: "novo.aluno@example.com",
+         cep: @student.cep,
+         state: @student.state,
+         city: @student.city,
+         number: @student.number,
+         address: @student.address,
+         date_of_birth: @student.date_of_birth
+       }
+    }
   end
+
+  assert_redirected_to student_url(Student.last)
+end
 
   test "should show student" do
     get student_url(@student)
