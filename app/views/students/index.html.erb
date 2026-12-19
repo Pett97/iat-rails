@@ -1,16 +1,31 @@
 <p style="color: green"><%= notice %></p>
 
-<% content_for :title, "Students" %>
+<% content_for :title, "Alunos" %>
 
-<h1>Students</h1>
+<h1 class="text">Alunos</h1>
 
-<div id="students">
-  <% @students.each do |student| %>
-    <%= render student %>
-    <p>
-      <%= link_to "Show this student", student %>
-    </p>
-  <% end %>
-</div>
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+       <th>Nome</th>
+        <th>Email</th>
+        <th>Ações</th>
+    </tr>
+  </thead>  
+  <tbody>
+    <div id="students">
+      <% @students.each do |student|%>
+      <tr>
+        <td><%= student.id%></td>
+        <td><%= student.name%></td>
+        <td><%= student.email%></td>
+        <td>   <%= link_to "Visualizar", student %></td>
+      </tr>
+      <% end%>
+    </div>
+  </tbody>
+</table>
 
-<%= link_to "New student", new_student_path %>
+
+<%= link_to "Novo Aluno", new_student_path %>
