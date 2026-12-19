@@ -25,7 +25,7 @@ class StudentsController < ApplicationController
 
     respond_to do |format|
       if @student.save
-        format.html { redirect_to @student, notice: "Student was successfully created." }
+        format.html { redirect_to @student, notice: "Aluno foi criado com sucesso." }
         format.json { render :show, status: :created, location: @student }
       else
         format.html { render :new, status: :unprocessable_content }
@@ -38,7 +38,7 @@ class StudentsController < ApplicationController
   def update
     respond_to do |format|
       if @student.update(student_params)
-        format.html { redirect_to @student, notice: "Student was successfully updated.", status: :see_other }
+        format.html { redirect_to @student, notice: "Aluno foi atualizado com sucesso.", status: :see_other }
         format.json { render :show, status: :ok, location: @student }
       else
         format.html { render :edit, status: :unprocessable_content }
@@ -52,7 +52,7 @@ class StudentsController < ApplicationController
     @student.destroy!
 
     respond_to do |format|
-      format.html { redirect_to students_path, notice: "Student was successfully destroyed.", status: :see_other }
+      format.html { redirect_to students_path, notice: "Aluno foi deletado sucesso.", status: :see_other }
       format.json { head :no_content }
     end
   end

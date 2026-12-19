@@ -7,6 +7,12 @@ pt-BR:
         brand: "Marca"
         model: "Modelo"
         serie_number: "Número de série"
+      student:
+        name: "Nome"
+        state: "UF"
+        city: "Cidade"
+        number: "Numero"
+        address: "Endereço"
     errors:
       models:
         weapon:

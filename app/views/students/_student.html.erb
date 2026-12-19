@@ -1,47 +1,30 @@
 <div id="<%= dom_id student %>">
-  <div>
-    <strong>Cpf:</strong>
-    <%= student.cpf %>
-  </div>
-
-  <div>
-    <strong>Name:</strong>
-    <%= student.name %>
-  </div>
-
-  <div>
-    <strong>Email:</strong>
-    <%= student.email %>
-  </div>
-
-  <div>
-    <strong>Cep:</strong>
-    <%= student.cep %>
-  </div>
-
-  <div>
-    <strong>State:</strong>
-    <%= student.state %>
-  </div>
-
-  <div>
-    <strong>City:</strong>
-    <%= student.city %>
-  </div>
-
-  <div>
-    <strong>Number:</strong>
-    <%= student.number %>
-  </div>
-
-  <div>
-    <strong>Address:</strong>
-    <%= student.address %>
-  </div>
-
-  <div>
-    <strong>Date of birth:</strong>
-    <%= student.date_of_birth %>
-  </div>
-
+  <table>
+    <thead>
+      <tr>
+        <th>CPF</th>
+        <th>Nome</th>
+        <th>Email</th>
+        <th>CEP</th>
+        <th>Estado</th>
+        <th>Cidade</th>
+        <th>Número</th>
+        <th>Endereço</th>
+        <th>Data de nascimento</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><%= student.cpf %></td>
+        <td><%= student.name %></td>
+        <td><%= student.email %></td>
+        <td><%= student.cep %></td>
+        <td><%= student.state %></td>
+        <td><%= student.city %></td>
+        <td><%= student.number %></td>
+        <td><%= student.address %></td>
+        <td><%= student.date_of_birth %></td>
+      </tr>
+    </tbody>
+  </table>
 </div>
