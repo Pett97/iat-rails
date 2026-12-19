@@ -1,22 +1,12 @@
 class Student < ApplicationRecord
-  before_validation :validate_cpf_uniqueness
-  private
-  def validate_cpf_uniqueness
-    return if cpf.blank?
+  normalizes :email, with: ->(e) { e.strip.downcase }
+  normalizes :cpf, with: ->(c) { c.gsub(/\D/, "") }
 
-    existing_record = Student.where(cpf: cpf).where.not(id: id).exists?
+  validates :cpf,
+            presence: true,
+            uniqueness: { message: "esse cpf já está cadastrado" }
 
-    if existing_record
-    errors.add(:cpf, "esse cpf ja está cadastrado ")
-    end
-  end
-
-  def validate_email_uniqueness
-    return if email.blank?
-      exsisting_record = Student.where(email: email).where.not(id: id).exists?
-
-      if exsisting_record
-            errors.add(:email, "Esse email ja está cadastrando a um aluno ")
-      end
-  end
+  validates :email,
+            presence: true,
+            uniqueness: { case_sensitive: false, message: "Esse email já está cadastrado a um aluno" }
 end

@@ -12,7 +12,18 @@ one:
 two:
   cpf: "55566677788"
   name: Aluno Dois
-  email: aluno2@example.com
+  email: aluno951@example.com
+  cep: "85010001"
+  state: PR
+  city: Guarapuava
+  number: "200"
+  address: Rua Marechal Floriano
+  date_of_birth: 1998-08-20
+
+three:
+  cpf: "01027040900"
+  name: Aluno Terceiro
+  email: aluno3@example.com
   cep: "85010001"
   state: PR
   city: Guarapuava
