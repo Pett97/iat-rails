@@ -4,7 +4,7 @@ class CoursesController < ApplicationController
 
   # GET /courses or /courses.json
   def index
-    @courses = Course.all
+    @courses = Courses::CourseService.list
   end
 
   # GET /courses/1 or /courses/1.json
@@ -22,10 +22,10 @@ class CoursesController < ApplicationController
 
   # POST /courses or /courses.json
   def create
-    @course = Course.new(course_params)
+    @course = Courses::CourseService.create(course_params)
 
     respond_to do |format|
-      if @course.save
+      if @course.persisted?
         format.html { redirect_to @course, notice: "Curso foi criado com sucesso." }
         format.json { render :show, status: :created, location: @course }
       else
@@ -37,21 +37,22 @@ class CoursesController < ApplicationController
 
   # PATCH/PUT /courses/1 or /courses/1.json
   def update
+    @course_for_update = Courses::CourseService.update(@course, course_params)
+
     respond_to do |format|
-      if @course.update(course_params)
-        format.html { redirect_to @course, notice: "Curso foi atualizado com sucesso.", status: :see_other }
-        format.json { render :show, status: :ok, location: @course }
+      if @course_for_update.errors.empty?
+        format.html { redirect_to @course_for_update, notice: "Curso foi atualizado com sucesso.", status: :see_other }
+        format.json { render :show, status: :ok, location: @course_for_update }
       else
         format.html { render :edit, status: :unprocessable_content }
-        format.json { render json: @course.errors, status: :unprocessable_content }
+        format.json { render json: @course_for_update.errors, status: :unprocessable_content }
       end
     end
   end
 
   # DELETE /courses/1 or /courses/1.json
   def destroy
-    @course.destroy!
-
+    Courses::CourseService.delete(@course)
     respond_to do |format|
       format.html { redirect_to courses_path, notice: "Curso foi Deletado com .", status: :see_other }
       format.json { head :no_content }
