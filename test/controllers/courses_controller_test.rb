@@ -17,7 +17,7 @@ class CoursesControllerTest < ActionDispatch::IntegrationTest
 
   test "should create course" do
     assert_difference("Course.count") do
-      post courses_url, params: { course: { end_date: @course.end_date, name: @course.name, start_date: @course.start_date, status: @course.status, student_capacity: @course.student_capacity, sub_title: @course.sub_title, title: @course.title } }
+      post courses_url, params: { course: { end_date: Date.current+1, name: @course.name, start_date: Date.current, status: @course.status, student_capacity: @course.student_capacity, sub_title: @course.sub_title, title: @course.title } }
     end
 
     assert_redirected_to course_url(Course.last)
@@ -34,7 +34,7 @@ class CoursesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update course" do
-    patch course_url(@course), params: { course: { end_date: @course.end_date, name: @course.name, start_date: @course.start_date, status: @course.status, student_capacity: @course.student_capacity, sub_title: @course.sub_title, title: @course.title } }
+    patch course_url(@course), params: { course: { end_date: Date.current+2, name: @course.name, start_date: Date.current+1, status: @course.status, student_capacity: @course.student_capacity, sub_title: @course.sub_title, title: @course.title } }
     assert_redirected_to course_url(@course)
   end
 

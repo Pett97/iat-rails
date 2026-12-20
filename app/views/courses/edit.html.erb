@@ -1,12 +1,8 @@
 <% content_for :title, "Editing course" %>
-
-<h1>Editing course</h1>
-
+<h1>Editando Curso</h1>
 <%= render "form", course: @course %>
-
 <br>
-
 <div>
-  <%= link_to "Show this course", @course %> |
-  <%= link_to "Back to courses", courses_path %>
+  <%= link_to "Detalhar Curso", @course %> |
+  <%= link_to "Voltar", courses_path %>
 </div>

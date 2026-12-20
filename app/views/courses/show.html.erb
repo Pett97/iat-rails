@@ -3,8 +3,8 @@
 <%= render @course %>
 
 <div>
-  <%= link_to "Edit this course", edit_course_path(@course) %> |
-  <%= link_to "Back to courses", courses_path %>
+  <%= link_to "Editar esse curso", edit_course_path(@course) %> |
+  <%= link_to "Voltar para cursos", courses_path %>
 
-  <%= button_to "Destroy this course", @course, method: :delete %>
+  <%= button_to "Deletar curso", @course, method: :delete %>
 </div>

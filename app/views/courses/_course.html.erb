@@ -1,37 +1,25 @@
 <div id="<%= dom_id course %>">
-  <div>
-    <strong>Name:</strong>
-    <%= course.name %>
-  </div>
-
-  <div>
-    <strong>Title:</strong>
-    <%= course.title %>
-  </div>
-
-  <div>
-    <strong>Sub title:</strong>
-    <%= course.sub_title %>
-  </div>
-
-  <div>
-    <strong>Start date:</strong>
-    <%= course.start_date %>
-  </div>
-
-  <div>
-    <strong>End date:</strong>
-    <%= course.end_date %>
-  </div>
-
-  <div>
-    <strong>Student capacity:</strong>
-    <%= course.student_capacity %>
-  </div>
-
-  <div>
-    <strong>Status:</strong>
-    <%= course.status %>
-  </div>
-
+  <h3 style="text-align:center"><%= course.id %> : <%= course.name %></h3>
+  <table>
+    <thead >
+      <tr >
+        <th>Título</th>
+        <th>Sub Titulo</th>
+        <th>Data Inicio</th>
+        <th>Data Fim</th>
+        <th>Capacidade de alunos</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td> <%= course.title %></td>
+        <td> <%= course.sub_title %></td>
+        <td> <%= course.sub_title %></td>
+        <td> <%= course.sub_title %></td>
+        <td> <%= course.student_capacity %></td>
+        <td> <%= course.status %></td>
+      </tr>
+    </tbody>
+  </table>
 </div>

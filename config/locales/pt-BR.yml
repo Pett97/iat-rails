@@ -20,6 +20,7 @@ pt-BR:
         start_date: "Data de Inicio"
         end_date: "Data de Termino"
         student_capacity: "Capacidade de alunos"
+        status: "Status"
     errors:
       models:
         weapon:
