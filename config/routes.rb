@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  resources :courses
   root "pages#home"
   resources :students
   resources :weapons

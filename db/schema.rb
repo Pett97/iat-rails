@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_04_025226) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_19_230532) do
   create_table "brands", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name"
     t.boolean "active"
@@ -28,6 +28,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_04_025226) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["hash_name"], name: "index_calibers_on_hash_name", unique: true
+  end
+
+  create_table "courses", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "title", null: false
+    t.string "sub_title", null: false
+    t.date "start_date", null: false
+    t.date "end_date", null: false
+    t.integer "student_capacity", null: false
+    t.integer "status", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "students", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|

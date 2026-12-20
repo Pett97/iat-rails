@@ -1,0 +1,11 @@
+<% content_for :title, "Novo Curso" %>
+
+<h1 style="text-align: center;">Novo Curso</h1>
+
+<%= render "form", course: @course %>
+
+<br>
+
+<div>
+  <%= link_to "Voltar para cursos", courses_path %>
+</div>

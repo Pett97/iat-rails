@@ -1,0 +1,55 @@
+<%= form_with(model: course) do |form| %>
+  <% if course.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(course.errors.count, "erro(s)") %> impediu este curso de ser salvo:</h2>
+
+      <ul>
+        <% course.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, "Nome do curso", style: "display: block" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div>
+    <%= form.label :title,"Titulo do Certificado" ,style: "display: block" %>
+    <%= form.text_field :title %>
+  </div>
+
+  <div>
+    <%= form.label :sub_title, "Sub-Titulo do Certificado" ,style: "display: block" %>
+    <%= form.text_field :sub_title %>
+  </div>
+
+  <div>
+    <%= form.label :start_date,"Data de Inicio" , style: "display: block" %>
+    <%= form.date_field :start_date %>
+  </div>
+
+  <div>
+    <%= form.label :end_date, "Data Fim" ,style: "display: block" %>
+    <%= form.date_field :end_date %>
+  </div>
+
+  <div>
+    <%= form.label :student_capacity,"Capacidade de alunox" , style: "display: block" %>
+    <%= form.number_field :student_capacity %>
+  </div>
+
+<div>
+  <%= form.label :status, "Status Curso" ,style: "display: block" %>
+
+  <%= form.select :status,
+      Course.statuses.keys.map { |status| [status.humanize, status] },
+      { prompt: "Selecione o status do curso" } %>
+</div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

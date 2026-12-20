@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Cursos" %>
+
+<h1>Courses</h1>
+
+<div id="courses">
+  <% @courses.each do |course| %>
+    <%= render course %>
+    <p>
+      <%= link_to "Detalhar esse curso", course %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "Adicionar novo curso", new_course_path %>
