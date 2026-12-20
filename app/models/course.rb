@@ -9,6 +9,9 @@ class Course < ApplicationRecord
 
    validates :start_date, :end_date,  presence: true
 
+
+   has_many CourseClass
+
   private
   def start_date_check
     return if start_date.blank?
