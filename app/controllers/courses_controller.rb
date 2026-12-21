@@ -9,11 +9,12 @@ class CoursesController < ApplicationController
 
   # GET /courses/1 or /courses/1.json
   def show
+    @class_groups = ClassGroups::ClassGroupService.list(@course)
   end
 
   # GET /courses/new
   def new
-    @course = Course.new
+    @course = Course.new(max_grade: 10)
   end
 
   # GET /courses/1/edit
@@ -71,6 +72,6 @@ class CoursesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def course_params
-      params.expect(course: [ :name, :title, :sub_title, :start_date, :end_date, :student_capacity, :status ])
+      params.expect(course: [ :name, :title, :sub_title, :start_date, :end_date, :student_capacity, :max_grade, :status ])
     end
 end

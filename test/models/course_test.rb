@@ -18,6 +18,7 @@ class CourseTest < ActiveSupport::TestCase
       start_date: Date. current,
       end_date: Date.current+1,
       student_capacity: base.student_capacity,
+      max_grade: base.max_grade,
       status: base.status
     }.merge(overrides)
   end

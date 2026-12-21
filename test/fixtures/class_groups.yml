@@ -1,0 +1,17 @@
+one:
+  name: Turma A
+  capacity: 2
+  period: 0
+  course: one
+
+full:
+  name: Turma Lotada
+  capacity: 1
+  period: 1
+  course: one
+
+finished_group:
+  name: Turma Final
+  capacity: 10
+  period: 2
+  course: finished
