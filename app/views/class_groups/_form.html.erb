@@ -1,0 +1,34 @@
+<%= form_with(model: class_group.persisted? ? class_group : [ @course, class_group ]) do |form| %>
+  <% if class_group.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(class_group.errors.count, "erro(s)") %> impediu esta turma de ser salva:</h2>
+      <ul>
+        <% class_group.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, "Nome da turma", style: "display: block" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div>
+    <%= form.label :capacity, "Capacidade da turma", style: "display: block" %>
+    <%= form.number_field :capacity, min: 1, max: @course.student_capacity %>
+    <small>Máximo permitido pelo curso: <%= @course.student_capacity %></small>
+  </div>
+
+  <div>
+    <%= form.label :period, "Turno", style: "display: block" %>
+    <%= form.select :period,
+        ClassGroup.periods.keys.map { |period| [ ClassGroupPeriod::LABELS[period], period ] },
+        { prompt: "Selecione o turno" } %>
+  </div>
+
+  <div>
+    <%= form.submit class_group.persisted? ? "Atualizar turma" : "Criar turma" %>
+  </div>
+<% end %>

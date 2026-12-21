@@ -1,0 +1,45 @@
+<% if notice.present? %><p style="color: green"><%= notice %></p><% end %>
+<% if alert.present? %><p style="color: red"><%= alert %></p><% end %>
+
+<%= render @course %>
+
+<section>
+  <h2>Turmas</h2>
+  <% unless @course.finished? %>
+    <p><%= link_to "Adicionar turma", new_course_class_group_path(@course) %></p>
+  <% else %>
+    <p>Curso finalizado. A gestão de turmas, matrículas e notas está bloqueada.</p>
+  <% end %>
+
+  <% if @class_groups.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>Turma</th>
+          <th>Turno</th>
+          <th>Ocupação</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @class_groups.each do |class_group| %>
+          <tr>
+            <td><%= class_group.name %></td>
+            <td><%= class_group.period_label %></td>
+            <td><%= class_group.occupied_count %>/<%= class_group.capacity %></td>
+            <td><%= link_to "Gerenciar turma", class_group %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>Nenhuma turma cadastrada neste curso.</p>
+  <% end %>
+</section>
+
+<div>
+  <%= link_to "Editar esse curso", edit_course_path(@course) %> |
+  <%= link_to "Voltar para cursos", courses_path %>
+
+  <%= button_to "Deletar curso", @course, method: :delete %>
+</div>

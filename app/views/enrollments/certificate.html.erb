@@ -1,0 +1,31 @@
+<% content_for :title, "Certificado" %>
+
+<article class="certificate">
+  <p class="certificate-kicker">Certificado de participação</p>
+  <h1><%= @enrollment.course.title %></h1>
+  <h2><%= @enrollment.course.sub_title %></h2>
+
+  <p>Certificamos que</p>
+  <p class="certificate-student"><%= @enrollment.student.name %></p>
+  <p>
+    concluiu o curso <strong><%= @enrollment.course.name %></strong>,
+    na turma <strong><%= @enrollment.class_group.name %></strong>
+    (turno <%= @enrollment.class_group.period_label %>).
+  </p>
+
+  <% if @enrollment.grade.present? %>
+    <p>Nota final: <%= @enrollment.grade %> / <%= @enrollment.course.max_grade %></p>
+  <% end %>
+
+  <p>
+    Período:
+    <%= format_date(@enrollment.course.start_date) %>
+    -
+    <%= format_date(@enrollment.course.end_date) %>
+  </p>
+</article>
+
+<div class="certificate-actions">
+  <button type="button" onclick="window.print()">Imprimir certificado</button>
+  <%= link_to "Voltar para a turma", @enrollment.class_group %>
+</div>

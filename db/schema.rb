@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_04_025226) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_120100) do
   create_table "brands", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
     t.string "name"
     t.boolean "active"
@@ -28,6 +28,40 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_04_025226) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["hash_name"], name: "index_calibers_on_hash_name", unique: true
+  end
+
+  create_table "class_groups", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.string "name", null: false
+    t.integer "capacity", null: false
+    t.integer "period", null: false
+    t.bigint "course_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["course_id"], name: "index_class_groups_on_course_id"
+  end
+
+  create_table "courses", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "title", null: false
+    t.string "sub_title", null: false
+    t.date "start_date", null: false
+    t.date "end_date", null: false
+    t.integer "student_capacity", null: false
+    t.integer "status", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.decimal "max_grade", precision: 5, scale: 2, default: "10.0", null: false
+  end
+
+  create_table "enrollments", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.bigint "student_id", null: false
+    t.bigint "class_group_id", null: false
+    t.decimal "grade", precision: 5, scale: 2
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["class_group_id"], name: "index_enrollments_on_class_group_id"
+    t.index ["student_id", "class_group_id"], name: "index_enrollments_on_student_id_and_class_group_id", unique: true
+    t.index ["student_id"], name: "index_enrollments_on_student_id"
   end
 
   create_table "students", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
@@ -65,6 +99,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_04_025226) do
     t.check_constraint "`bore` in (_utf8mb4'RAIADA',_utf8mb4'LISA')", name: "bore_check_values"
   end
 
+  add_foreign_key "class_groups", "courses"
+  add_foreign_key "enrollments", "class_groups"
+  add_foreign_key "enrollments", "students"
   add_foreign_key "weapons", "brands"
   add_foreign_key "weapons", "calibers"
 end

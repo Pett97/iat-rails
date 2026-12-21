@@ -1,4 +1,16 @@
 Rails.application.routes.draw do
+  resources :courses do
+    resources :class_groups, shallow: true do
+      member do
+        get :chart
+      end
+      resources :enrollments, only: %i[ create update destroy ] do
+        member do
+          get :certificate
+        end
+      end
+    end
+  end
   root "pages#home"
   resources :students
   resources :weapons

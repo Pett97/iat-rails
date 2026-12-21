@@ -1,4 +1,8 @@
 class Student < ApplicationRecord
+  has_many :enrollments, dependent: :destroy
+  has_many :class_groups, through: :enrollments
+  has_many :courses, through: :class_groups
+
   normalizes :email, with: ->(e) { e.strip.downcase }
   normalizes :cpf, with: ->(c) { c.gsub(/\D/, "") }
 

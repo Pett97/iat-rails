@@ -1,0 +1,14 @@
+<% content_for :title, "Nova turma" %>
+
+<% if notice.present? %><p style="color: green"><%= notice %></p><% end %>
+<% if alert.present? %><p style="color: red"><%= alert %></p><% end %>
+
+<h1 style="text-align: center;">Nova turma</h1>
+<p>Curso: <%= @course.name %></p>
+
+<%= render "form", class_group: @class_group %>
+
+<br>
+<div>
+  <%= link_to "Voltar para o curso", @course %>
+</div>

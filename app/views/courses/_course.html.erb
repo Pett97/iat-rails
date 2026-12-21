@@ -1,0 +1,27 @@
+<div id="<%= dom_id course %>">
+  <h3 style="text-align:center"><%= course.id %> : <%= course.name %></h3>
+  <table>
+    <thead >
+      <tr >
+        <th>Título</th>
+        <th>Sub Titulo</th>
+        <th>Data Inicio</th>
+        <th>Data Fim</th>
+        <th>Capacidade por turma</th>
+        <th>Nota máxima</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td> <%= course.title %></td>
+        <td> <%= course.sub_title %></td>
+        <td> <%= format_date(course.start_date) %></td>
+        <td> <%= format_date(course.end_date) %></td>
+        <td> <%= course.student_capacity %></td>
+        <td> <%= course.max_grade %></td>
+        <td> <%= course.status %></td>
+      </tr>
+    </tbody>
+  </table>
+</div>

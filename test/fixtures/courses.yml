@@ -1,0 +1,31 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  title: MyString
+  sub_title: MyString
+  start_date: <%= Date.current + 7 %>
+  end_date: <%= Date.current + 14 %>
+  student_capacity: 90
+  max_grade: 10
+  status: 0
+
+two:
+  name: MyString22
+  title: MyString22
+  sub_title: MyString22
+  start_date: <%= Date.current + 7 %>
+  end_date: <%= Date.current + 14 %>
+  student_capacity: 1
+  max_grade: 10
+  status: 2
+
+finished:
+  name: Curso Finalizado
+  title: Certificado Finalizado
+  sub_title: Turma concluida
+  start_date: <%= Date.current + 7 %>
+  end_date: <%= Date.current + 14 %>
+  student_capacity: 40
+  max_grade: 10
+  status: 1

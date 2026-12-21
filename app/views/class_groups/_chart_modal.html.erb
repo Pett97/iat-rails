@@ -1,0 +1,20 @@
+<dialog data-modal-target="dialog">
+  <article>
+    <header>
+      <h2>Ocupação da turma <%= class_group.name %></h2>
+    </header>
+
+    <div class="occupancy-chart">
+      <%= occupancy_pie_chart(class_group) %>
+      <ul>
+        <li><span class="legend occupied"></span> Ocupados: <%= class_group.occupied_count %></li>
+        <li><span class="legend available"></span> Vagas: <%= class_group.available_seats %></li>
+        <li>Capacidade: <%= class_group.capacity %></li>
+      </ul>
+    </div>
+
+    <footer>
+      <button type="button" data-action="modal#close">Fechar</button>
+    </footer>
+  </article>
+</dialog>
