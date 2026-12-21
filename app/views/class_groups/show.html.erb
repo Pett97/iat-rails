@@ -1,0 +1,104 @@
+<% content_for :title, @class_group.name %>
+
+<% if notice.present? %><p style="color: green"><%= notice %></p><% end %>
+<% if alert.present? %><p style="color: red"><%= alert %></p><% end %>
+
+<h1 style="text-align: center;"><%= @class_group.name %></h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Curso</th>
+      <th>Turno</th>
+      <th>Capacidade</th>
+      <th>Ocupados</th>
+      <th>Vagas</th>
+      <th>Status do curso</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><%= @course.name %></td>
+      <td><%= @class_group.period_label %></td>
+      <td><%= @class_group.capacity %></td>
+      <td><%= @class_group.occupied_count %></td>
+      <td><%= @class_group.available_seats %></td>
+      <td><%= @course.status %></td>
+    </tr>
+  </tbody>
+</table>
+
+<div data-controller="modal">
+  <button type="button" data-action="modal#open">Ver gráfico de ocupação</button>
+  <%= render "chart_modal", class_group: @class_group %>
+</div>
+
+<% unless @course.finished? %>
+  <h2>Matricular aluno</h2>
+  <% if @available_students.any? && @class_group.available_seats.positive? %>
+    <%= form_with model: [ @class_group, @enrollment ] do |form| %>
+      <div>
+        <%= form.label :student_id, "Aluno", style: "display: block" %>
+        <%= form.collection_select :student_id, @available_students, :id, :name, { prompt: "Selecione o aluno" } %>
+      </div>
+      <div>
+        <%= form.label :grade, "Nota (opcional)", style: "display: block" %>
+        <%= form.number_field :grade, step: 0.1, min: 0, max: @course.max_grade %>
+      </div>
+      <%= form.submit "Matricular" %>
+    <% end %>
+  <% elsif @class_group.available_seats.zero? %>
+    <p>Esta turma atingiu a capacidade máxima.</p>
+  <% else %>
+    <p>Não há alunos disponíveis para matrícula.</p>
+  <% end %>
+<% else %>
+  <p>Curso finalizado. Matrículas e notas estão bloqueadas.</p>
+<% end %>
+
+<h2>Alunos matriculados</h2>
+<% if @enrollments.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Aluno</th>
+        <th>Nota</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @enrollments.each do |enrollment| %>
+        <tr>
+          <td><%= enrollment.student.name %></td>
+          <td>
+            <% if @course.finished? %>
+              <%= enrollment.grade.presence || "-" %>
+            <% else %>
+              <%= form_with model: enrollment, url: enrollment_path(enrollment), method: :patch do |form| %>
+                <%= form.number_field :grade, value: enrollment.grade, step: 0.1, min: 0, max: @course.max_grade %>
+                <%= form.submit "Salvar nota" %>
+              <% end %>
+            <% end %>
+          </td>
+          <td>
+            <% if @course.finished? %>
+              <%= link_to "Emitir certificado", certificate_enrollment_path(enrollment) %>
+            <% else %>
+              <%= button_to "Remover", enrollment_path(enrollment), method: :delete %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>Nenhum aluno matriculado nesta turma.</p>
+<% end %>
+
+<div>
+  <% unless @course.finished? %>
+    <%= link_to "Editar turma", edit_class_group_path(@class_group) %> |
+    <%= button_to "Deletar turma", @class_group, method: :delete %>
+  <% end %>
+  <%= link_to "Voltar para o curso", @course %>
+</div>

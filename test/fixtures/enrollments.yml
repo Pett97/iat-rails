@@ -1,0 +1,14 @@
+one:
+  student: one
+  class_group: one
+  grade: 8.5
+
+full:
+  student: two
+  class_group: full
+  grade:
+
+finished:
+  student: three
+  class_group: finished_group
+  grade: 7.0

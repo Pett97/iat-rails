@@ -2,12 +2,22 @@ class Course < ApplicationRecord
   enum :status,
    CourseStatus::EXTENDED_COURSES_STATUS
 
-   before_validation :start_date_check
-   before_validation :end_date_check
+  has_many :class_groups, dependent: :destroy
+  has_many :enrollments, through: :class_groups
+  has_many :students, through: :enrollments
 
-   validates :name, :title, :sub_title, presence: true, length: { minimum: 4, message: "o nome/titulo/sub-titulo:  tem que ter no minimo 4 caracteres" }
+  before_validation :start_date_check
+  before_validation :end_date_check
 
-   validates :start_date, :end_date,  presence: true
+  validates :name, :title, :sub_title, presence: true, length: { minimum: 4, message: "o nome/titulo/sub-titulo:  tem que ter no minimo 4 caracteres" }
+
+  validates :start_date, :end_date, presence: true
+  validates :student_capacity, presence: true, numericality: { only_integer: true, greater_than: 0 }
+  validates :max_grade, presence: true, numericality: { greater_than: 0 }
+
+  def finished?
+    finalizado?
+  end
 
   private
   def start_date_check

@@ -8,3 +8,64 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+.occupancy-chart {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.occupancy-pie {
+  width: 180px;
+  height: 180px;
+}
+
+.legend {
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-right: 0.4rem;
+  border-radius: 999px;
+}
+
+.legend.occupied {
+  background: #2a9d8f;
+}
+
+.legend.available {
+  background: #d9e2ec;
+}
+
+.certificate {
+  max-width: 720px;
+  margin: 2rem auto;
+  padding: 2.5rem;
+  border: 2px solid #243b53;
+  text-align: center;
+}
+
+.certificate-kicker {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.certificate-student {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.certificate-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+@media print {
+  nav,
+  .certificate-actions {
+    display: none;
+  }
+}
+
